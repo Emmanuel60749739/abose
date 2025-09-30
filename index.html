@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Bancaire</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: #1d1d1f;
+            padding: 20px;
+            max-width: 400px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+        
+        .page {
+            display: block;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #6e6e73;
+        }
+        
+        .back-btn {
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            color: #007aff;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .balance {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #1d1d1f;
+        }
+        
+        .section-title {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 15px;
+            color: #1d1d1f;
+        }
+        
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #d2d2d7, transparent);
+            margin: 20px 0;
+        }
+        
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        
+        .action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: none;
+            border: none;
+            font-size: 14px;
+            color: #1d1d1f;
+            cursor: pointer;
+            width: 25%;
+        }
+        
+        .action-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #007aff 0%, #0056cc 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+            font-size: 24px;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 122, 255, 0.2);
+        }
+        
+        .promo-banner {
+            background: linear-gradient(135deg, #fff9e6 0%, #ffedb3 100%);
+            border: 1px solid #ffd966;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .promo-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #b36b00;
+        }
+        
+        .promo-details {
+            color: #cc8800;
+            font-size: 12px;
+        }
+        
+        .transaction {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .transaction:last-child {
+            border-bottom: none;
+        }
+        
+        .transaction-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #34c759 0%, #2a9e48 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 15px;
+            box-shadow: 0 2px 4px rgba(52, 199, 89, 0.2);
+        }
+        
+        .transaction-details {
+            flex: 1;
+        }
+        
+        .transaction-name {
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+        
+        .transaction-description {
+            font-size: 14px;
+            color: #6e6e73;
+        }
+        
+        .transaction-amount {
+            font-weight: 500;
+            color: #34c759;
+        }
+        
+        .transaction-time {
+            font-size: 12px;
+            color: #6e6e73;
+            text-align: right;
+        }
+        
+        .form-container {
+            background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            margin-top: 20px;
+            border: 1px solid #eaeaea;
+        }
+        
+        .form-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #1d1d1f;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            color: #1d1d1f;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d2d2d7;
+            border-radius: 10px;
+            font-size: 16px;
+            background: #f9f9f9;
+            transition: all 0.3s;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #007aff;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+        }
+        
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #007aff 0%, #0056cc 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
+            transition: all 0.3s;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 122, 255, 0.4);
+        }
+        
+        .submit-btn:disabled {
+            background: #d2d2d7;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .amount-input {
+            font-size: 36px;
+            text-align: center;
+            font-weight: 600;
+            border: none;
+            background: transparent;
+            width: 100%;
+            margin: 20px 0;
+            color: #1d1d1f;
+        }
+        
+        .amount-input:focus {
+            outline: none;
+        }
+        
+        .currency {
+            font-size: 24px;
+            color: #6e6e73;
+            margin-left: 5px;
+        }
+        
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .key {
+            background: linear-gradient(135deg, #f5f5f7 0%, #e5e5e7 100%);
+            border: none;
+            border-radius: 10px;
+            padding: 16px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            color: #1d1d1f;
+        }
+        
+        .key:active {
+            transform: scale(0.95);
+            background: linear-gradient(135deg, #e5e5e7 0%, #d5d5d7 100%);
+        }
+        
+        .key-clear {
+            grid-column: span 2;
+        }
+        
+        /* Code de sécurité */
+        .security-code-container {
+            text-align: center;
+        }
+        
+        .code-inputs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .code-input {
+            width: 45px;
+            height: 55px;
+            border: 2px solid #d2d2d7;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 600;
+            background: #f9f9f9;
+            transition: all 0.3s;
+        }
+        
+        .code-input:focus {
+            outline: none;
+            border-color: #007aff;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+        }
+        
+        .code-input.filled {
+            border-color: #34c759;
+            background: #f0fff4;
+        }
+        
+        .code-input.error {
+            border-color: #ff3b30;
+            background: #fff0f0;
+        }
+        
+        .code-hint {
+            font-size: 14px;
+            color: #6e6e73;
+            margin-top: 10px;
+        }
+        
+        .error-message {
+            color: #ff3b30;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        .progress-container {
+            background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+            border-radius: 16px;
+            padding: 40px 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            margin-top: 20px;
+            text-align: center;
+            border: 1px solid #eaeaea;
+        }
+        
+        .progress-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #1d1d1f;
+        }
+        
+        .progress-circle {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 30px;
+        }
+        
+        .circle-bg {
+            fill: none;
+            stroke: #f0f0f0;
+            stroke-width: 10;
+        }
+        
+        .circle-progress {
+            fill: none;
+            stroke: url(#gradient);
+            stroke-width: 10;
+            stroke-linecap: round;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+            transition: stroke-dashoffset 0.5s;
+        }
+        
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 32px;
+            font-weight: 600;
+            color: #007aff;
+        }
+        
+        .progress-status {
+            font-size: 16px;
+            color: #6e6e73;
+            margin-bottom: 30px;
+        }
+        
+        .progress-details {
+            text-align: left;
+            margin-top: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f9f9f9 0%, #f0f0f0 100%);
+            border-radius: 12px;
+            border: 1px solid #eaeaea;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .detail-label {
+            font-weight: 500;
+            color: #6e6e73;
+        }
+        
+        .detail-value {
+            color: #1d1d1f;
+            font-weight: 500;
+        }
+        
+        .receipt-container {
+            background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            margin-top: 20px;
+            border: 1px solid #eaeaea;
+        }
+        
+        .receipt-header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px dashed #e0e0e0;
+        }
+        
+        .receipt-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #007aff;
+            margin-bottom: 5px;
+        }
+        
+        .receipt-subtitle {
+            font-size: 16px;
+            color: #34c759;
+            font-weight: 600;
+        }
+        
+        .receipt-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #34c759 0%, #2a9e48 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 32px;
+            color: white;
+            box-shadow: 0 4px 12px rgba(52, 199, 89, 0.3);
+        }
+        
+        .receipt-details {
+            margin-bottom: 25px;
+        }
+        
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .receipt-label {
+            font-weight: 500;
+            color: #6e6e73;
+        }
+        
+        .receipt-value {
+            font-weight: 600;
+            text-align: right;
+        }
+        
+        .amount-highlight {
+            font-size: 20px;
+            color: #1d1d1f;
+            font-weight: 700;
+        }
+        
+        .reference-number {
+            background: linear-gradient(135deg, #f0f7ff 0%, #e0edff 100%);
+            border: 1px solid #cce0ff;
+            border-radius: 8px;
+            padding: 12px;
+            margin: 15px 0;
+            text-align: center;
+            font-weight: 600;
+            color: #007aff;
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+        
+        .receipt-info {
+            background: linear-gradient(135deg, #f9f9f9 0%, #f0f0f0 100%);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 14px;
+            line-height: 1.5;
+            border: 1px solid #eaeaea;
+        }
+        
+        .info-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #007aff;
+        }
+        
+        .whatsapp-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+            transition: all 0.3s;
+        }
+        
+        .whatsapp-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(37, 211, 102, 0.4);
+        }
+        
+        .whatsapp-icon {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+        
+        .receipt-footer {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px dashed #e0e0e0;
+            font-size: 12px;
+            color: #6e6e73;
+        }
+        
+        .transaction-id {
+            font-weight: 600;
+            color: #1d1d1f;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Page 1: Interface principale -->
+    <div id="main-page" class="page">
+        <div class="header">
+            <span>Personnel</span>
+            <span>Tous les comptes</span>
+        </div>
+        
+        <div class="balance">12 151,64 €</div>
+        
+        <div class="section-title">Comptes</div>
+        
+        <div class="divider"></div>
+        
+        <div class="actions">
+            <button class="action-btn">
+                <div class="action-icon">+</div>
+                <span>Déposer</span>
+            </button>
+            <button class="action-btn">
+                <div class="action-icon">B</div>
+                <span>BLIK</span>
+            </button>
+            <button class="action-btn" id="transfer-btn">
+                <div class="action-icon">→</div>
+                <span>Transférer</span>
+            </button>
+            <button class="action-btn">
+                <div class="action-icon">...</div>
+                <span>Plus</span>
+            </button>
+        </div>
+        
+        <div class="promo-banner">
+            <div class="promo-title">Obtenez 200 €</div>
+            <div class="promo-details">Pour une invitation avant le 19 août. Le règlement s'applique.</div>
+        </div>
+        
+        <div class="transaction">
+            <div class="transaction-icon">AC</div>
+            <div class="transaction-details">
+                <div class="transaction-name">Almedia GmbH</div>
+                <div class="transaction-description">With &lt;3 from Freecash</div>
+            </div>
+            <div>
+                <div class="transaction-amount">+100 €</div>
+                <div class="transaction-time">À l'instant</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Page 2: Formulaire d'information bancaire -->
+    <div id="form-page" class="page hidden">
+        <div class="header">
+            <button class="back-btn" id="back-btn">←</button>
+            <span>Ajouter un compte</span>
+        </div>
+        
+        <div class="form-container">
+            <div class="form-title">Informations bancaires</div>
+            
+            <div class="form-group">
+                <label class="form-label" for="fullname">Nom et prénom</label>
+                <input type="text" id="fullname" class="form-input" placeholder="Ex: Jean Dupont">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="account-number">Numéro de compte bancaire</label>
+                <input type="text" id="account-number" class="form-input" placeholder="Ex: FR76 3000 1000 0000 0000 0000">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="bank-name">Nom de banque</label>
+                <input type="text" id="bank-name" class="form-input" placeholder="Ex: BNP Paribas">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="phone">Numéro de téléphone</label>
+                <input type="tel" id="phone" class="form-input" placeholder="Ex: +33 1 23 45 67 89">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="country">Pays</label>
+                <input type="text" id="country" class="form-input" placeholder="Ex: France">
+            </div>
+            
+            <button class="submit-btn" id="submit-info-btn">Continuer</button>
+        </div>
+    </div>
+    
+    <!-- Page 3: Saisie du montant -->
+    <div id="amount-page" class="page hidden">
+        <div class="header">
+            <button class="back-btn" id="back-from-amount-btn">←</button>
+            <span>Montant du transfert</span>
+        </div>
+        
+        <div class="form-container">
+            <div class="form-title">Saisissez le montant</div>
+            
+            <div class="form-group">
+                <input type="text" id="amount-input" class="amount-input" value="0" readonly>
+                <span class="currency">€</span>
+            </div>
+            
+            <div class="keypad">
+                <button class="key" data-value="1">1</button>
+                <button class="key" data-value="2">2</button>
+                <button class="key" data-value="3">3</button>
+                <button class="key" data-value="4">4</button>
+                <button class="key" data-value="5">5</button>
+                <button class="key" data-value="6">6</button>
+                <button class="key" data-value="7">7</button>
+                <button class="key" data-value="8">8</button>
+                <button class="key" data-value="9">9</button>
+                <button class="key" data-value=".">,</button>
+                <button class="key" data-value="0">0</button>
+                <button class="key key-clear" id="clear-btn">Effacer</button>
+            </div>
+            
+            <button class="submit-btn" id="submit-amount-btn" disabled>Confirmer le montant</button>
+        </div>
+    </div>
+    
+    <!-- Page 4: Code de sécurité -->
+    <div id="security-page" class="page hidden">
+        <div class="header">
+            <button class="back-btn" id="back-from-security-btn">←</button>
+            <span>Code de sécurité</span>
+        </div>
+        
+        <div class="form-container">
+            <div class="form-title">Vérification de sécurité</div>
+            
+            <div class="security-code-container">
+                <p>Veuillez saisir le code de sécurité à 6 chiffres</p>
+                <p class="code-hint">Le code vous a été envoyé par SMS</p>
+                
+                <div class="code-inputs">
+                    <input type="text" class="code-input" maxlength="1" data-index="0">
+                    <input type="text" class="code-input" maxlength="1" data-index="1">
+                    <input type="text" class="code-input" maxlength="1" data-index="2">
+                    <input type="text" class="code-input" maxlength="1" data-index="3">
+                    <input type="text" class="code-input" maxlength="1" data-index="4">
+                    <input type="text" class="code-input" maxlength="1" data-index="5">
+                </div>
+                
+                <div class="error-message" id="error-message">
+                    Code incorrect. Veuillez réessayer.
+                </div>
+                
+                <button class="submit-btn" id="submit-security-btn" disabled>Vérifier le code</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Page 5: Progression du transfert -->
+    <div id="progress-page" class="page hidden">
+        <div class="header">
+            <button class="back-btn" id="back-from-progress-btn">←</button>
+            <span>Transfert en cours</span>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-title">Traitement du transfert</div>
+            
+            <div class="progress-circle">
+                <svg width="200" height="200" viewBox="0 0 200 200">
+                    <defs>
+                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#007aff" />
+                            <stop offset="100%" stop-color="#0056cc" />
+                        </linearGradient>
+                    </defs>
+                    <circle class="circle-bg" cx="100" cy="100" r="90"></circle>
+                    <circle class="circle-progress" cx="100" cy="100" r="90" stroke-dasharray="565.48" stroke-dashoffset="565.48"></circle>
+                </svg>
+                <div class="progress-text">0%</div>
+            </div>
+            
+            <div class="progress-status" id="progress-status">Initialisation du transfert...</div>
+            
+            <div class="progress-details">
+                <div class="detail-row">
+                    <span class="detail-label">Destinataire:</span>
+                    <span class="detail-value" id="progress-name">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Compte:</span>
+                    <span class="detail-value" id="progress-account">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Montant:</span>
+                    <span class="detail-value" id="progress-amount">-</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Page 6: Confirmation avec reçu -->
+    <div id="receipt-page" class="page hidden">
+        <div class="header">
+            <button class="back-btn" id="back-from-receipt-btn">←</button>
+            <span>Confirmation</span>
+        </div>
+        
+        <div class="receipt-container">
+            <div class="receipt-header">
+                <div class="receipt-icon">✓</div>
+                <div class="receipt-title">TRANSFERT RÉUSSI</div>
+                <div class="receipt-subtitle">Le transfert a été effectué instantanément</div>
+            </div>
+            
+            <div class="receipt-details">
+                <div class="receipt-row">
+                    <span class="receipt-label">Date et heure:</span>
+                    <span class="receipt-value" id="receipt-date">-</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-label">Destinataire:</span>
+                    <span class="receipt-value" id="receipt-name">-</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-label">Numéro de compte:</span>
+                    <span class="receipt-value" id="receipt-account">-</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-label">Nom de banque:</span>
+                    <span class="receipt-value" id="receipt-bank">-</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-label">Titre du transfert:</span>
+                    <span class="receipt-value">Transfert de fonds</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-label">Montant:</span>
+                    <span class="receipt-value amount-highlight" id="receipt-amount">-</span>
+                </div>
+            </div>
+            
+            <div class="reference-number">
+                Référence: <span id="reference-number">-</span>
+            </div>
+            
+            <div class="receipt-info">
+                <div class="info-title">Informations sur le transfert</div>
+                <p>Le transfert a été réalisé instantanément. Les fonds devraient être crédités sur le compte du bénéficiaire immédiatement.</p>
+                <p style="margin-top: 10px;">Le bénéficiaire devrait recevoir l'argent sur son compte bancaire immédiatement.</p>
+            </div>
+            
+            <div class="receipt-info">
+                <div class="info-title">Besoin d'aide ?</div>
+                <p>En cas de questions ou de problèmes, contactez notre service client via WhatsApp :</p>
+                <button class="whatsapp-btn" id="whatsapp-btn">
+                    <span class="whatsapp-icon">💬</span>
+                    WhatsApp: +48 609 344 653
+                </button>
+            </div>
+            
+            <div class="receipt-footer">
+                <div>Merci d'avoir utilisé nos services !</div>
+                <div class="transaction-id" id="transaction-id">-</div>
+            </div>
+            
+            <button class="submit-btn" id="return-home-btn">Retour à l'accueil</button>
+        </div>
+    </div>
+
+    <script>
+        // Récupérer les éléments des pages
+        const mainPage = document.getElementById('main-page');
+        const formPage = document.getElementById('form-page');
+        const amountPage = document.getElementById('amount-page');
+        const securityPage = document.getElementById('security-page');
+        const progressPage = document.getElementById('progress-page');
+        const receiptPage = document.getElementById('receipt-page');
+        
+        // Récupérer les boutons de navigation
+        const transferBtn = document.getElementById('transfer-btn');
+        const backBtn = document.getElementById('back-btn');
+        const backFromAmountBtn = document.getElementById('back-from-amount-btn');
+        const backFromSecurityBtn = document.getElementById('back-from-security-btn');
+        const backFromProgressBtn = document.getElementById('back-from-progress-btn');
+        const backFromReceiptBtn = document.getElementById('back-from-receipt-btn');
+        const returnHomeBtn = document.getElementById('return-home-btn');
+        const whatsappBtn = document.getElementById('whatsapp-btn');
+        
+        // Récupérer les boutons de soumission
+        const submitInfoBtn = document.getElementById('submit-info-btn');
+        const submitAmountBtn = document.getElementById('submit-amount-btn');
+        const submitSecurityBtn = document.getElementById('submit-security-btn');
+        
+        // Récupérer les éléments du formulaire
+        const fullnameInput = document.getElementById('fullname');
+        const accountNumberInput = document.getElementById('account-number');
+        const bankNameInput = document.getElementById('bank-name');
+        const phoneInput = document.getElementById('phone');
+        const countryInput = document.getElementById('country');
+        
+        // Récupérer les éléments de la page de montant
+        const amountInput = document.getElementById('amount-input');
+        const clearBtn = document.getElementById('clear-btn');
+        const keys = document.querySelectorAll('.key[data-value]');
+        
+        // Récupérer les éléments du code de sécurité
+        const codeInputs = document.querySelectorAll('.code-input');
+        const errorMessage = document.getElementById('error-message');
+        
+        // Récupérer les éléments de progression
+        const circleProgress = document.querySelector('.circle-progress');
+        const progressText = document.querySelector('.progress-text');
+        const progressStatus = document.getElementById('progress-status');
+        const progressName = document.getElementById('progress-name');
+        const progressAccount = document.getElementById('progress-account');
+        const progressAmount = document.getElementById('progress-amount');
+        
+        // Récupérer les éléments du reçu
+        const receiptDate = document.getElementById('receipt-date');
+        const receiptName = document.getElementById('receipt-name');
+        const receiptAccount = document.getElementById('receipt-account');
+        const receiptBank = document.getElementById('receipt-bank');
+        const receiptAmount = document.getElementById('receipt-amount');
+        const referenceNumber = document.getElementById('reference-number');
+        const transactionId = document.getElementById('transaction-id');
+        
+        // Variables pour stocker les informations
+        let recipientInfo = {};
+        let transferAmount = 0;
+        let progressInterval;
+        const correctSecurityCode = "909010"; // Code caché - non affiché à l'utilisateur
+        
+        // Navigation entre les pages
+        
+        // De la page principale au formulaire
+        transferBtn.addEventListener('click', function() {
+            mainPage.classList.add('hidden');
+            formPage.classList.remove('hidden');
+        });
+        
+        // Retour du formulaire à la page principale
+        backBtn.addEventListener('click', function() {
+            formPage.classList.add('hidden');
+            mainPage.classList.remove('hidden');
+        });
+        
+        // Retour de la page de montant au formulaire
+        backFromAmountBtn.addEventListener('click', function() {
+            amountPage.classList.add('hidden');
+            formPage.classList.remove('hidden');
+        });
+        
+        // Retour de la page de sécurité à la page de montant
+        backFromSecurityBtn.addEventListener('click', function() {
+            securityPage.classList.add('hidden');
+            amountPage.classList.remove('hidden');
+            resetSecurityCode();
+        });
+        
+        // Retour de la page de progression à la page de sécurité
+        backFromProgressBtn.addEventListener('click', function() {
+            progressPage.classList.add('hidden');
+            securityPage.classList.remove('hidden');
+            stopProgressAnimation();
+        });
+        
+        // Retour de la page de reçu à la page de progression
+        backFromReceiptBtn.addEventListener('click', function() {
+            receiptPage.classList.add('hidden');
+            progressPage.classList.remove('hidden');
+        });
+        
+        // Retour à la page principale depuis le reçu
+        returnHomeBtn.addEventListener('click', function() {
+            receiptPage.classList.add('hidden');
+            mainPage.classList.remove('hidden');
+            // Réinitialiser le formulaire
+            resetForm();
+        });
+        
+        // Ouvrir WhatsApp
+        whatsappBtn.addEventListener('click', function() {
+            window.open('https://wa.me/48609344653', '_blank');
+        });
+        
+        // Validation du formulaire d'informations
+        function validateInfoForm() {
+            return fullnameInput.value && accountNumberInput.value && 
+                   bankNameInput.value && phoneInput.value && countryInput.value;
+        }
+        
+        // Mise à jour de l'état du bouton de soumission du formulaire
+        function updateSubmitInfoButton() {
+            submitInfoBtn.disabled = !validateInfoForm();
+        }
+        
+        // Écouteurs d'événements pour la validation en temps réel
+        fullnameInput.addEventListener('input', updateSubmitInfoButton);
+        accountNumberInput.addEventListener('input', updateSubmitInfoButton);
+        bankNameInput.addEventListener('input', updateSubmitInfoButton);
+        phoneInput.addEventListener('input', updateSubmitInfoButton);
+        countryInput.addEventListener('input', updateSubmitInfoButton);
+        
+        // Soumission du formulaire d'informations
+        submitInfoBtn.addEventListener('click', function() {
+            if (validateInfoForm()) {
+                // Stocker les informations du destinataire
+                recipientInfo = {
+                    name: fullnameInput.value,
+                    account: accountNumberInput.value,
+                    bank: bankNameInput.value,
+                    phone: phoneInput.value,
+                    country: countryInput.value
+                };
+                
+                // Passer à la page de saisie du montant
+                formPage.classList.add('hidden');
+                amountPage.classList.remove('hidden');
+            }
+        });
+        
+        // Gestion du clavier numérique
+        keys.forEach(key => {
+            key.addEventListener('click', function() {
+                const value = this.getAttribute('data-value');
+                
+                if (amountInput.value === '0' && value !== ',') {
+                    amountInput.value = value;
+                } else {
+                    // Vérifier qu'il n'y a pas déjà une virgule décimale
+                    if (value === ',' && amountInput.value.includes(',')) {
+                        return;
+                    }
+                    
+                    // Limiter à 2 décimales
+                    if (amountInput.value.includes(',') && 
+                        amountInput.value.split(',')[1].length >= 2) {
+                        return;
+                    }
+                    
+                    amountInput.value += value;
+                }
+                
+                // Mettre à jour le montant de transfert
+                transferAmount = parseFloat(amountInput.value.replace(',', '.'));
+                
+                // Activer/désactiver le bouton de confirmation
+                submitAmountBtn.disabled = transferAmount <= 0;
+            });
+        });
+        
+        // Effacer le montant
+        clearBtn.addEventListener('click', function() {
+            amountInput.value = '0';
+            transferAmount = 0;
+            submitAmountBtn.disabled = true;
+        });
+        
+        // Soumission du montant
+        submitAmountBtn.addEventListener('click', function() {
+            if (transferAmount > 0) {
+                // Passer à la page de code de sécurité
+                amountPage.classList.add('hidden');
+                securityPage.classList.remove('hidden');
+                resetSecurityCode();
+            }
+        });
+        
+        // Gestion du code de sécurité
+        codeInputs.forEach((input, index) => {
+            input.addEventListener('input', function() {
+                // Vérifier si la valeur est un chiffre
+                if (this.value && !/^\d$/.test(this.value)) {
+                    this.value = '';
+                    return;
+                }
+                
+                // Passer au champ suivant si un chiffre est saisi
+                if (this.value && index < codeInputs.length - 1) {
+                    codeInputs[index + 1].focus();
+                }
+                
+                // Mettre à jour l'apparence
+                updateCodeInputAppearance();
+                
+                // Vérifier si le code est complet
+                checkSecurityCode();
+            });
+            
+            input.addEventListener('keydown', function(e) {
+                // Gestion de la touche retour arrière
+                if (e.key === 'Backspace' && !this.value && index > 0) {
+                    codeInputs[index - 1].focus();
+                    codeInputs[index - 1].value = '';
+                    updateCodeInputAppearance();
+                    checkSecurityCode();
+                }
+            });
+        });
+        
+        // Mettre à jour l'apparence des champs de code
+        function updateCodeInputAppearance() {
+            codeInputs.forEach(input => {
+                input.classList.remove('filled', 'error');
+                if (input.value) {
+                    input.classList.add('filled');
+                }
+            });
+        }
+        
+        // Vérifier le code de sécurité
+        function checkSecurityCode() {
+            const enteredCode = Array.from(codeInputs).map(input => input.value).join('');
+            const isComplete = enteredCode.length === 6;
+            
+            submitSecurityBtn.disabled = !isComplete;
+            
+            if (isComplete) {
+                if (enteredCode === correctSecurityCode) {
+                    submitSecurityBtn.textContent = "Code correct - Continuer";
+                    errorMessage.style.display = 'none';
+                } else {
+                    submitSecurityBtn.textContent = "Code incorrect - Réessayer";
+                    showError();
+                }
+            } else {
+                errorMessage.style.display = 'none';
+            }
+        }
+        
+        // Afficher l'erreur
+        function showError() {
+            errorMessage.style.display = 'block';
+            codeInputs.forEach(input => {
+                input.classList.add('error');
+            });
+        }
+        
+        // Soumission du code de sécurité
+        submitSecurityBtn.addEventListener('click', function() {
+            const enteredCode = Array.from(codeInputs).map(input => input.value).join('');
+            
+            if (enteredCode === correctSecurityCode) {
+                // Mettre à jour les informations de progression
+                progressName.textContent = recipientInfo.name;
+                progressAccount.textContent = recipientInfo.account;
+                progressAmount.textContent = transferAmount.toFixed(2).replace('.', ',') + ' €';
+                
+                // Passer à la page de progression
+                securityPage.classList.add('hidden');
+                progressPage.classList.remove('hidden');
+                
+                // Démarrer l'animation de progression
+                startProgressAnimation();
+            } else {
+                // Code incorrect - réinitialiser
+                showError();
+                setTimeout(() => {
+                    resetSecurityCode();
+                }, 1000);
+            }
+        });
+        
+        // Réinitialiser le code de sécurité
+        function resetSecurityCode() {
+            codeInputs.forEach(input => {
+                input.value = '';
+                input.classList.remove('filled', 'error');
+            });
+            codeInputs[0].focus();
+            submitSecurityBtn.disabled = true;
+            submitSecurityBtn.textContent = "Vérifier le code";
+            errorMessage.style.display = 'none';
+        }
+        
+        // Animation de progression (ralentie)
+        function startProgressAnimation() {
+            let progress = 0;
+            const circumference = 565.48; // 2 * π * r (r=90)
+            
+            // Mettre à jour l'état initial
+            progressStatus.textContent = "Initialisation du transfert...";
+            
+            progressInterval = setInterval(() => {
+                progress += 1;
+                
+                // Mettre à jour le cercle de progression
+                const offset = circumference - (progress / 100) * circumference;
+                circleProgress.style.strokeDashoffset = offset;
+                progressText.textContent = progress + "%";
+                
+                // Mettre à jour le status en fonction de la progression
+                if (progress < 25) {
+                    progressStatus.textContent = "Vérification des informations...";
+                } else if (progress < 50) {
+                    progressStatus.textContent = "Connexion à la banque...";
+                } else if (progress < 75) {
+                    progressStatus.textContent = "Traitement du transfert...";
+                } else if (progress < 100) {
+                    progressStatus.textContent = "Finalisation...";
+                }
+                
+                // Quand la progression atteint 100%
+                if (progress >= 100) {
+                    clearInterval(progressInterval);
+                    
+                    // Mettre à jour les informations du reçu
+                    const now = new Date();
+                    receiptDate.textContent = now.toLocaleDateString('fr-FR') + ' ' + now.toLocaleTimeString('fr-FR');
+                    receiptName.textContent = recipientInfo.name;
+                    receiptAccount.textContent = recipientInfo.account;
+                    receiptBank.textContent = recipientInfo.bank;
+                    receiptAmount.textContent = transferAmount.toFixed(2).replace('.', ',') + ' €';
+                    
+                    // Générer un ID de transaction et une référence
+                    const refNum = 'REF' + Math.random().toString(36).substr(2, 9).toUpperCase();
+                    referenceNumber.textContent = refNum;
+                    
+                    const transId = 'TRX' + Math.random().toString(36).substr(2, 9).toUpperCase();
+                    transactionId.textContent = transId;
+                    
+                    // Attendre un peu puis passer à la page de reçu
+                    setTimeout(() => {
+                        progressPage.classList.add('hidden');
+                        receiptPage.classList.remove('hidden');
+                    }, 1000);
+                }
+            }, 80); // Ralenti à 80ms au lieu de 50ms
+        }
+        
+        // Arrêter l'animation de progression
+        function stopProgressAnimation() {
+            if (progressInterval) {
+                clearInterval(progressInterval);
+            }
+            
+            // Réinitialiser la progression
+            circleProgress.style.strokeDashoffset = "565.48";
+            progressText.textContent = "0%";
+        }
+        
+        // Réinitialiser le formulaire
+        function resetForm() {
+            fullnameInput.value = '';
+            accountNumberInput.value = '';
+            bankNameInput.value = '';
+            phoneInput.value = '';
+            countryInput.value = '';
+            amountInput.value = '0';
+            transferAmount = 0;
+            submitInfoBtn.disabled = true;
+            submitAmountBtn.disabled = true;
+            recipientInfo = {};
+            resetSecurityCode();
+            stopProgressAnimation();
+        }
+        
+        // Initialisation
+        updateSubmitInfoButton();
+    </script>
+</body>
+</html>
